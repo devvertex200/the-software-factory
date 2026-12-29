@@ -8,8 +8,8 @@ This is a prototype to pitch at work. Target date: Jan 1, 2027.
 One person (the owner) plays every human role for now.
 
 ## Accounts
-- Jira site: mnworks.atlassian.net, project "GatedFactory" (project key: TBD, ask the owner)
-- GitHub: owner has an account (repo name suggestion: gated-factory, private)
+- Jira site: mnworks.atlassian.net, space (project) "The Software Factory" (key: TSF)
+- GitHub repo: https://github.com/devvertex200/the-software-factory (owner: devvertex200)
 
 ## Flow and gates
 1. Business analyst agent interviews the owner. Draft requirements -> approval -> epics, stories, sub-tasks in Jira.
