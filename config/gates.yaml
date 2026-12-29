@@ -1,0 +1,37 @@
+# Which gates run, and who must approve each one. Rules: docs/process.md
+# These are the factory defaults. An application can keep its own copy at
+# config/gates.yaml in its repo; that copy then replaces this one entirely.
+# Agents must not edit this file unless a person asks them to.
+
+# Role -> people. Use Jira display names. One person can hold several roles.
+roles:
+  product_owner: [owner]
+  tech_lead: [owner]
+  qa_lead: [owner]
+  release_manager: [owner]
+
+# enabled:   whether the gate runs
+# per:       requirement or story
+# approvers: every role listed must approve; any one person in a role can do so
+gates:
+  requirements: { enabled: true,  per: requirement, approvers: [product_owner] }
+  design:       { enabled: false, per: requirement, approvers: [tech_lead] }        # no agent yet
+  plan:         { enabled: false, per: requirement, approvers: [product_owner] }    # no agent yet
+  smoke_test:   { enabled: true,  per: story,       approvers: [product_owner] }
+  merge:        { enabled: true,  per: story,       approvers: [tech_lead] }        # done in GitHub
+  qa:           { enabled: false, per: story,       approvers: [qa_lead] }          # no agent yet
+  release:      { enabled: false, per: requirement, approvers: [product_owner, release_manager] }  # no agent yet
+
+# Per-lane changes to the gates above, for example:
+#   small: { plan: { enabled: false } }
+lanes:
+  small: {}
+  standard: {}
+  high: {}
+
+# requirements and merge must stay enabled with at least one approver, in every lane (D-011).
+
+# true = the person who asked for the work cannot be its only approver (D-012)
+require_different_approver: false
+
+max_rejection_rounds: 3

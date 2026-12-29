@@ -1,0 +1,9 @@
+{
+  "permissions": {
+    "deny": ["mcp__atlassian__transitionJiraIssue"],
+    "ask": [
+      "mcp__atlassian__executeWrite",
+      "mcp__atlassian__executeDestructive"
+    ]
+  }
+}
