@@ -70,8 +70,29 @@ Test requirements go in their own space, not in TSF.
 **Why:** a subagent cannot easily hold a conversation, and a checker should not see the author's reasoning.
 **Influences:** Spec Kit and BMAD-METHOD (both MIT) for ideas only; neither is installed.
 
-## D-017: Every role has a file in `.claude/agents/`
+## D-017: Every role has a file in the agents folder
 2026-12-28, accepted. Adds to D-016.
 `business-analyst.md` holds the analyst's role and limits. The two commands hold the steps and read that file.
 The interview still runs in the user's chat.
 **Why:** the team is visible in one place, and the rules are written once.
+
+## D-018: The framework is a Claude Code plugin
+2026-12-28, accepted.
+Users install the plugin and run its commands from their own application's repo. This repo is both the
+marketplace and the source; only `plugin/` is installed.
+**Why:** many people will use the framework to build their own apps, and none of them should have to edit it.
+
+## D-019: An application's settings live in its own repo
+2026-12-28, accepted. Adds to D-002, D-007 and D-015.
+`.factory/config.yaml` holds the Jira space, the approvers and any changes to the default gates. The first run
+asks for these and writes the file.
+**Why:** the framework should know nothing about the applications built with it.
+
+## D-020: The orchestrator starts as a command in the plugin
+2026-12-28, accepted, not yet built.
+It comes after the developer agent. Its rules will be a script that a shared service can reuse later.
+**Why:** a plugin on a user's machine can guide people but cannot enforce rules on them.
+
+## D-021: A hook blocks agents from changing Jira status
+2026-12-28, accepted. Interim control for D-001.
+**Why:** the block has to reach every user, and permission settings in this repo do not travel with the plugin.

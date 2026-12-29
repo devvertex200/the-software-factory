@@ -44,10 +44,10 @@ Each one can be tested, and describes behaviour rather than implementation.
 <Technology choices, other systems, deadlines.>
 
 ## Assumptions
-<Anything the agent filled in that the owner did not say.>
+<Anything the agent filled in that the user did not say.>
 
 ## Open questions
-<Must be empty, or explicitly accepted by the owner, before approval.>
+<Must be empty, or explicitly accepted by the user, before approval.>
 
 ## Question log
 Add a dated heading for each session.

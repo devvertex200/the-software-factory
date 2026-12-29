@@ -1,6 +1,6 @@
 # The Software Factory
 
-A team of AI agents that takes a requirement towards production, with a person approving each stage.
+A Claude Code plugin with a team of AI agents that takes a requirement towards production, with a person approving each stage.
 
 Agents do the drafting, building and checking. People make the decisions. Each approval points to the exact
 version that was approved, so there is a record of what was agreed, by whom and when.
@@ -29,33 +29,43 @@ The first version covers requirement, approval, Jira stories and pull request.
 ## Getting started
 
 You need:
-- Claude Code, opened in this folder
-- A Jira Cloud account. Connect it by running `/mcp` in Claude Code and signing in to `atlassian`.
-- A Jira space for your application, with Epic, Story, Task and Subtask types and a Rejected status
+- Claude Code. On Windows, also Git for Windows, which provides the Bash the plugin's safety check uses.
+- A Jira Cloud space for your application, with Epic, Story, Task and Subtask types. Add a **Rejected** status.
 - A Git repo for your application, cloned to your machine
 
-Then:
-1. Run `/new-requirement` with a one-line idea or the path to a document or transcript.
+**Install**
+1. Open **your application's repo** in Claude Code.
+2. Type `/plugins`. On the Marketplaces tab, add `devvertex200/the-software-factory`.
+3. On the Plugins tab, install `software-factory` for this project. While it is on, agents cannot change the
+   status of any Jira item, so avoid installing it for all your projects.
+4. Start a new chat, run `/mcp`, and sign in to `atlassian`.
+
+**Use**
+1. Run `/software-factory:new-requirement` with a one-line idea or the path to a document or transcript.
+   The first time, it also asks which Jira space to use and who approves.
 2. Answer the analyst's questions, and confirm when the draft is ready to submit.
 3. Approve or reject it in Jira.
-4. Once it is approved, run `/create-backlog REQ-001`, using your requirement's ID.
+4. Once it is approved, run `/software-factory:create-backlog REQ-001`, using your requirement's ID.
 5. Review the proposed stories. They are created in Jira when you agree.
+
+Your settings are saved in `.factory/config.yaml` and your requirements in `work/`, both in your repo.
 
 ## Find your way around
 
 | Path | What it holds |
 |---|---|
 | [docs/agents.md](docs/agents.md) | What each agent does and how they differ |
-| [docs/process.md](docs/process.md) | Stages, approvals, rejections and known gaps |
-| [docs/conventions.md](docs/conventions.md) | IDs, file locations, Jira mapping and branch names |
 | [docs/decisions.md](docs/decisions.md) | What was decided and why |
-| [config/gates.yaml](config/gates.yaml) | Which approvals are needed and who gives them |
-| [config/applications.yaml](config/applications.yaml) | The applications the factory builds |
-| [templates/](templates/) | Starting points for requirements and approval reports |
-| [.claude/agents/](.claude/agents/) | Agent role definitions |
-| [.claude/skills/](.claude/skills/) | The commands people run |
+| [plugin/docs/process.md](plugin/docs/process.md) | Stages, approvals, rejections and known gaps |
+| [plugin/docs/conventions.md](plugin/docs/conventions.md) | IDs, file locations, Jira mapping and branch names |
+| [plugin/config/gates.yaml](plugin/config/gates.yaml) | Default approvals, which an application can override |
+| [plugin/templates/](plugin/templates/) | Starting points for requirements, reports and settings |
+| [plugin/agents/](plugin/agents/) | Agent role definitions |
+| [plugin/skills/](plugin/skills/) | The commands people run |
+| [plugin/hooks/](plugin/hooks/) | Rules enforced by code |
 
 ## Known limits
 - Agents currently use the signed-in person's Jira account, so Jira cannot prove whether a person or an agent
   made a change. Separate agent accounts are planned.
-- Approval checks are instructions the agent follows, not yet enforced by code.
+- Code stops agents changing Jira status. The other approval checks are instructions the agent follows.
+- The plugin runs on your own machine, so it guides people but cannot bind someone who changes or removes it.

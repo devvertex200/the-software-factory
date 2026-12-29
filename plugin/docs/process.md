@@ -18,14 +18,16 @@ How work moves from a requirement to production. IDs, paths and Jira mapping are
 Until stage 5 has an agent, a person reviews and merges pull requests directly.
 
 ## Who approves
-`config/gates.yaml` sets which gates run, which roles approve each one, and who holds each role.
+`config/gates.yaml` in the framework sets the default gates and the roles that approve them.
+Each application names the people in those roles, and can change the defaults, in its own `.factory/config.yaml`.
 The requirements and merge gates cannot be switched off and always need at least one person.
 People may approve work they asked for, unless `require_different_approver` is on. Agents never approve.
 Every listed role must approve. Each role gets its own approval item in Jira, because an item has only one status.
 
 ## Intake
-Run `/new-requirement` with a line of text or a file. After approval, run `/create-backlog REQ-nnn`.
-For a new application, the user first creates its Jira space and repo and gives their names.
+Open the application's repo in Claude Code and run `/software-factory:new-requirement` with a line of text or a file.
+After approval, run `/software-factory:create-backlog REQ-nnn`.
+The user creates the Jira space and repo beforehand. The first run asks which space to use and who approves.
 
 The business analyst accepts a single line, a document, a meeting transcript or a mix.
 1. **Read** what was given and draft what it supports, citing the source.
@@ -52,18 +54,19 @@ A chat message such as "looks good" is feedback, not an approval.
 
 ## Rejections
 - Rejected work returns to the agent that produced it. From stage 4 onward it returns to the developer, and earlier checks rerun.
-- After 3 failed rounds at the same gate (`max_rejection_rounds`), stop and escalate to the owner.
+- After 3 failed rounds at the same gate (`max_rejection_rounds`), stop and escalate to a person holding the approver role.
 
 ## Checks before code review
 Dependency, secret and code scans must pass before stage 5 starts.
 
 ## Risk lanes
-Each requirement is small, standard or high risk. `config/gates.yaml` can change gates per lane.
+Each requirement is small, standard or high risk. Gates can be changed per lane.
 For now the lanes are identical, and every gate that has been built is on.
 
 ## Known gaps
-- **Approver identity:** agents use the owner's Jira login, so Jira cannot prove who approved.
-  Interim control: `.claude/settings.json` blocks the status-change tool. Fix: a separate Jira account for agents.
-- **Jira statuses:** the project has only To Do, In Progress and Done. Add In Review and Rejected.
-  Until then, reject with a comment starting `REJECTED:` and leave the item open.
-- **Orchestrator:** does not exist until phase 1c. Until then the owner makes every status change by hand.
+- **Approver identity:** agents use the signed-in person's Jira login, so Jira cannot prove who approved.
+  Interim control: a hook in the plugin blocks status changes by agents. Fix: a separate Jira account for agents.
+- **Jira statuses:** a new Jira space has only To Do, In Progress and Done. The user must add Rejected.
+- **Orchestrator:** does not exist until phase 1c. Until then people make every status change by hand.
+- **Enforcement:** the plugin runs on each user's machine, so its rules guide people but cannot bind someone who
+  changes or removes it. Binding checks need a protected branch and a shared service.

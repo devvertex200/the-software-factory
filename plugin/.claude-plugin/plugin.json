@@ -1,0 +1,7 @@
+{
+  "name": "software-factory",
+  "version": "0.1.0",
+  "description": "Agents that take a requirement towards production, with a person approving each stage.",
+  "author": { "name": "devvertex200" },
+  "repository": "https://github.com/devvertex200/the-software-factory"
+}

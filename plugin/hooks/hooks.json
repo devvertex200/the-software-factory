@@ -1,0 +1,17 @@
+{
+  "hooks": {
+    "PreToolUse": [
+      {
+        "matcher": "^mcp__.*__(transitionJiraIssue|executeWrite|executeDestructive)$",
+        "hooks": [
+          {
+            "type": "command",
+            "shell": "bash",
+            "command": "bash \"${CLAUDE_PLUGIN_ROOT}/hooks/guard-jira-status.sh\"",
+            "onFailure": "block"
+          }
+        ]
+      }
+    ]
+  }
+}

@@ -1,6 +1,6 @@
 # Agents
 
-What each agent does, and how they differ. The definitions the agents follow are in `.claude/agents/`.
+What each agent does, and how they differ. The definitions the agents follow are in `plugin/agents/`.
 If this page and a definition disagree, the definition is right.
 
 ## The pattern
@@ -20,7 +20,7 @@ Each kind of work has an **author** and an **independent reviewer**, and then a 
 | **Sees** | The source material and the whole conversation | Only the files, not the conversation |
 | **Can change things** | Yes: requirement files and Jira items, but not Jira status | No, read-only |
 | **Produces** | Requirements, then stories and subtasks | `PASS`, or a list of issues |
-| **Runs** | In the user's chat, through `/new-requirement` and `/create-backlog` | Separately, started by those commands |
+| **Runs** | In the user's chat, through the `new-requirement` and `create-backlog` commands | Separately, started by those commands |
 | **Can approve** | No | No |
 
 ### Why they are separate
@@ -46,7 +46,8 @@ A `PASS` is not an approval. The checker is also an AI and can miss things. It c
 detail so that the person can concentrate on whether this is the right thing to build.
 
 ## Adding an agent
-1. Add its definition to `.claude/agents/`: what it does, what it must not do, and only the tools it needs.
+1. Add its definition to `plugin/agents/`: what it does, what it must not do, and only the tools it needs.
 2. Decide who reviews its work. It cannot be the same agent.
-3. If it must talk to the user, run it through a command in `.claude/skills/` that reads the definition.
-4. Update this page, and the stage table in `process.md`.
+3. If it must talk to the user, run it through a command in `plugin/skills/` that reads the definition.
+4. Update this page, and the stage table in `plugin/docs/process.md`.
+5. Run the checks in `CLAUDE.md`, and raise the plugin version.

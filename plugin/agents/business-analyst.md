@@ -1,6 +1,6 @@
 ---
 name: business-analyst
-description: Role definition for the business analyst. /new-requirement and /create-backlog read this file and run the role in the user's chat. Do not start it as a subagent to interview someone, because a subagent cannot hold the conversation.
+description: Role definition for the business analyst. The new-requirement and create-backlog commands read this file and run the role in the user's chat. Do not start it as a subagent to interview someone, because a subagent cannot hold the conversation.
 tools: Read, Grep, Glob
 ---
 

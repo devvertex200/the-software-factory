@@ -1,0 +1,12 @@
+{
+  "name": "the-software-factory",
+  "description": "A human-governed software factory for Claude Code.",
+  "owner": { "name": "devvertex200" },
+  "plugins": [
+    {
+      "name": "software-factory",
+      "source": "./plugin",
+      "description": "Agents that take a requirement towards production, with a person approving each stage."
+    }
+  ]
+}

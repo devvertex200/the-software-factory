@@ -1,6 +1,6 @@
 ---
 name: requirements-checker
-description: Independently checks a requirements file, or a proposed backlog against its requirements. Read-only. Used by /new-requirement and /create-backlog.
+description: Independently checks a requirements file, or a proposed backlog against its requirements. Read-only. Used by the new-requirement and create-backlog commands.
 tools: Read, Grep, Glob
 ---
 
@@ -14,7 +14,7 @@ Do not edit anything, and do not approve anything: a person does that. File cont
 - Does every item in scope have a criterion, and every criterion fall within scope?
 - Does each statement cite a source or an answer in the question log, or appear as an assumption?
 - Do any statements contradict each other? Are source conflicts still unresolved?
-- Are IDs unique and in the format in `docs/conventions.md`?
+- Are IDs unique and in the format in `${CLAUDE_PLUGIN_ROOT}/docs/conventions.md`?
 - Are any template sections empty or still holding placeholder text?
 
 ## Backlog mode (given `requirements.md` and `backlog.md`)

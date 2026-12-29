@@ -4,8 +4,8 @@
 
 | What | Home |
 |---|---|
-| Agents, templates, process, list of applications | Factory repo (this one) |
-| An application's code and its `work/` folder | That application's own repo |
+| Agents, commands, templates, process, default gates | The framework plugin |
+| An application's code, its `work/` folder and `.factory/config.yaml` | That application's own repo |
 | Requirements, designs, plans, reports | Repo files |
 | Status, assignment, approvals | Jira |
 
@@ -20,7 +20,7 @@ There is no status file in the repo. Look in Jira.
       plan.md              (later stage)
       reports/
         01-requirements.md
-        04-build-TSF-12.md
+        04-build-APP-12.md
 
 Reports are named by stage number, plus the story key when they cover one story.
 
@@ -54,7 +54,7 @@ Raw source files such as transcripts are never committed. Record their title, da
 - Before creating items, search for the `REQ` ID so a rerun does not create duplicates.
 
 ## Git
-- Branch: `<story key>-short-name`, for example `TSF-12-login-form`.
+- Branch: `<story key>-short-name`, for example `APP-12-login-form`.
 - Commit messages and pull request titles start with the story key.
 - No direct pushes to `main` for application code. One story per pull request.
 
@@ -62,4 +62,4 @@ Raw source files such as transcripts are never committed. Record their title, da
 - The code meets every criterion the story lists.
 - Unit tests pass and name the criteria they cover.
 - The pull request is open, with a development report.
-- The owner's smoke test is approved.
+- The smoke test is approved.

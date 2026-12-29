@@ -1,0 +1,20 @@
+# Software factory settings for this application. Written by /software-factory:new-requirement
+# on its first run. Commit it so the whole team uses the same settings.
+# Agents change this file only when a person asks them to.
+
+jira:
+  site: <site>.atlassian.net
+  space: <name as shown in Jira>
+  key: <KEY>
+
+# Who holds each approval role. One person can hold several.
+roles:
+  product_owner:
+    - { name: <Jira display name>, account_id: <Jira account ID> }
+  tech_lead:
+    - { name: <Jira display name>, account_id: <Jira account ID> }
+
+# Optional: change any framework default, for example
+# gates:
+#   requirements: { approvers: [product_owner, tech_lead] }
+# require_different_approver: true
